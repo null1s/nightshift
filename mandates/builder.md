@@ -1,7 +1,6 @@
-Harness: OpenCode
-Model: opencode/deepseek-v4.1-flash-free
-Provider: OpenCode Zen (free tier)
-Effort: default
+Harness: Claude Code
+Model: Claude Sonnet 5 (Band alias "sonnet")
+Effort: medium
 
 # builder
 
