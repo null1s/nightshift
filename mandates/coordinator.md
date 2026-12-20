@@ -1,5 +1,5 @@
 Harness: Claude Code
-Model: Claude Sonnet 5 (Band alias "sonnet")
+Model: Claude Haiku 4.5 (claude-haiku-4-5)
 Effort: default
 
 # coordinator
