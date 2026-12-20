@@ -1574,15 +1574,18 @@ def core_dispatch(state: State, ident, identity_str, key, url_path, endpoint, pa
     if day is not None and day < state.highest_day - late_allowance:
         status, response = 409, err("stale_time")
     else:
-        seq = state.seq
-        state.seq += 1
-        state.request_log.append(day if day is not None else state.highest_day)
+        seq = state.seq   # a peek: only committed below if this call is genuinely accepted
         try:
             status, response = BUSINESS[endpoint](state, ident, path_args, vbody, seq)
         except ApiError as exc:
             status, response = exc.status, err(exc.code, exc.message)
+    # "Accepted" (stage-1.md §3) means a 200/201 response, not merely passing stale_time:
+    # a refused request must not advance seq or request_log, or it corrupts the `known`
+    # cutoff (stage-4.md, "Reading what was known") with a request that never happened.
     if status in (200, 201) and day is not None:
         state.highest_day = max(state.highest_day, day)
+        state.seq += 1
+        state.request_log.append(day)
     state.idempotency[idk] = {"path": url_path, "body": raw_body, "status": status,
                               "response": response}
     if not replay:
