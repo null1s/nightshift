@@ -1,8 +1,17 @@
 # Dark Factory: exposure track
 
+- **Team:** null1s (GitHub)
+- **Track:** exposure (stages 1 to 4 completed)
+
 This is an entry for the Starfield Labs × BAND Dark Factory Hackathon. A three-seat Band room
 (coordinator, builder and checker, all on Claude Code with Claude Sonnet 5 at medium effort)
 built the exposure-track service in four stages. A human dispatched each stage and wrote no code.
+Besides the four dispatches, the human posted two more messages after account usage-limit stops
+(a re-sent stage 4 dispatch and a one-line resume note); both are disclosed in `FACTORY.md`.
+
+## How to read this repository
+Start with `FACTORY.md` (the factory and its evidence), then `mandates/` (the seats), then
+`room.json` (the full room log) and the per-stage commits in `git log`.
 
 ## Result
 All four stages are final, and each passed the harness and an independent checker review.
