@@ -1,0 +1,15 @@
+{
+  "workspace": "/Users/null1s/dark-factory/band-work/run2/result",
+  "sessions": 10,
+  "models": {
+    "claude-sonnet-5": {
+      "input": 1592,
+      "cache_write": 5000503,
+      "cache_read": 279132118,
+      "output": 917573,
+      "first": "2026-12-20T01:08:33.340Z",
+      "last": "2026-12-20T20:08:33.497Z",
+      "sessions": 10
+    }
+  }
+}
