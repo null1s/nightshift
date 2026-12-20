@@ -13,6 +13,7 @@ Effort: default
 - Only from the human's dispatch message. Read the whole specification named or pasted there.
 - Open a later stage's specification only after the previous stage folder is final.
   Once a later specification is open, earlier stage folders are frozen.
+- Read only the specification file named in the current dispatch. Do not list, open or quote any other stage's specification until a later dispatch names it.
 
 ## Passes work on
 - To @builder: one work item at a time. Paste the complete requirement text that item
