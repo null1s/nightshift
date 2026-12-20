@@ -1,6 +1,6 @@
 Harness: Claude Code
 Model: Claude Sonnet 5 (Band alias "sonnet")
-Effort: default
+Effort: medium
 
 # coordinator
 
