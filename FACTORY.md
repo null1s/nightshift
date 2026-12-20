@@ -69,9 +69,9 @@ Times are Vilnius time, Dec 20 2026.
 | 4 | 12:21 | 22:08 (see below) | `8da5a7c` |
 
 Stages 1 to 3 each took 22 to 26 minutes of wall time. Stage 4's wall time is dominated by two
-waits for the account's usage limit to reset; its active work was about 70 minutes (12:21–12:45, 16:54–17:20, 21:48–22:08).
+waits for the account's usage limit to reset; its active work was about 60 minutes (12:21–12:45, 16:54–17:20, 21:58–22:08).
 
-- Model spend: all seats on one Claude subscription. Token counts are in `usage.json`
+- Model spend: all seats on one Claude subscription; Band shows $64.09 of model spend for the room. Token counts are in `usage.json`
   (`harness usage`). It counts every seat session on this workspace, including the earlier
   practice attempts, and excludes one operator session that was not a seat.
 - Hardware: MacBook Air (Apple silicon) with Docker Desktop.
@@ -83,7 +83,7 @@ Claude account's usage limit stopping every seat at once:
    the operator reset the repository for a planned fresh run, the builder's uncommitted stage-4
    draft was deleted, and that plan was then dropped. The stage 4 dispatch was posted again with a
    note that the draft was lost. Its content is otherwise identical to the 12:21 dispatch.
-2. **21:48, resume note.** At 17:20, right after the checker's FAIL on `67643e7`, the seats hit
+2. **21:58, resume note.** At 17:20, right after the checker's FAIL on `67643e7`, the seats hit
    the limit again. After the reset, the operator posted one line: the limit has reset, so resume
    where you stopped, with no other change.
 
