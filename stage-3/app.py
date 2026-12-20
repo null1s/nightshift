@@ -1189,17 +1189,27 @@ def biz_plans(state: State, ident, path_args, body):  # pylint: disable=too-many
         return None
 
     def search_close(dep_id: str, key: tuple, targets: list):
+        """The smallest set of upgrades of `dep_id` (stage-3.md, "A starting policy": "add
+        such a set with the fewest upgrades") that rule 3 allows and that moves `key` to one
+        of `targets`. A breadth-first search by set size: every state of size n is tried
+        before any state of size n+1, so the first state found with no broken requirement is
+        of minimum size, not just the first one depth-first search happens to reach."""
         dep = state.deployments[dep_id]
         existing = plan_upgrades.get(dep_id, {})
-        seen: set = set()
-
-        def recurse(chosen: dict):
-            fz = frozenset(chosen.items())
-            if fz in seen:
-                return None
-            seen.add(fz)
+        visited: set = set()
+        queue: list = []
+        for v in targets:
+            root = {key: v}
+            fz = frozenset(root.items())
+            if fz not in visited:
+                visited.add(fz)
+                queue.append(root)
+        head = 0
+        while head < len(queue):
+            chosen = queue[head]
+            head += 1
             if cost + added_cost_of(chosen) > slots:
-                return None
+                continue
             running = running_with(dep, dep_id, chosen)
             moved = set(existing) | set(chosen)
             problem = first_broken_requirement(state, running, moved)
@@ -1215,15 +1225,11 @@ def biz_plans(state: State, ident, path_args, body):  # pylint: disable=too-many
                 for v in candidate_releases(dep, holder):
                     options.append((holder, v))
             for pkg_key, v in options:
-                found = recurse({**chosen, pkg_key: v})
-                if found:
-                    return found
-            return None
-
-        for v in targets:
-            found = recurse({key: v})
-            if found:
-                return found
+                nxt = {**chosen, pkg_key: v}
+                fz = frozenset(nxt.items())
+                if fz not in visited:
+                    visited.add(fz)
+                    queue.append(nxt)
         return None
 
     def walk_singles() -> bool:
