@@ -922,22 +922,31 @@ def biz_plans(state: State, ident, path_args, body):
         if not outside:
             continue
         outside = sort_versions(eco, outside)
-        target = outside[0]
         due = fix_by(exp["opened_day"], adv["severity"])
         weight = compute_weight(dep["criticality"], adv["severity"], adv["exploited_day"], day, due)
-        candidates.append((weight, dep_id, aid, eco, package, target))
+        candidates.append((weight, dep_id, aid, eco, package, outside))
     candidates.sort(key=lambda c: (-c[0], c[1], c[2]))
 
     upgrades, used_pairs, allocated_groups = [], set(), set()
     cost = 0
-    for _, dep_id, _aid, eco, package, v in candidates:
+    for _, dep_id, _aid, eco, package, outside in candidates:
         pair = (dep_id, eco, package)
         if pair in used_pairs:
             continue
-        group = (eco, package, v) if eco != "plain" else None
-        added = 1 if eco == "plain" else (0 if group in allocated_groups else 1)
-        if cost + added > slots:
+        # The oldest closing version that still leaves the plan within its slot budget: a
+        # non-oldest version can be the right pick when its (ecosystem, package, version)
+        # group is already paid for by another deployment's upgrade, costing nothing extra,
+        # while the true-oldest version would need a slot of its own.
+        chosen = None
+        for v in outside:
+            group = (eco, package, v) if eco != "plain" else None
+            added = 1 if eco == "plain" else (0 if group in allocated_groups else 1)
+            if cost + added <= slots:
+                chosen = (v, group, added)
+                break
+        if chosen is None:
             continue
+        v, group, added = chosen
         used_pairs.add(pair)
         if group is not None:
             allocated_groups.add(group)
