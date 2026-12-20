@@ -1,5 +1,5 @@
 Harness: Claude Code
-Model: Claude Sonnet 5 (Band alias "sonnet")
+Model: claude-sonnet-5 (Band alias "sonnet")
 Effort: medium
 
 # coordinator
