@@ -1,7 +1,9 @@
-# Dark Factory: exposure track
+# NIGHTSHIFT: the AI factory that ships while you sleep
 
 - **Team:** null1s (GitHub)
 - **Track:** exposure (stages 1 to 4 completed)
+- **Repository:** https://github.com/null1s/nightshift
+- **Demo video:** https://youtu.be/I7L8QISkoE0 (screen recording of the Band run room)
 
 This is an entry for the Starfield Labs × BAND Dark Factory Hackathon. A three-seat Band room
 (coordinator, builder and checker, all on Claude Code with Claude Sonnet 5 at medium effort)
